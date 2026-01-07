@@ -10,22 +10,21 @@ abstract contract BaseTest is Test {
     address internal admin = address(0xADA11);
 
     function setUp() public virtual {
-	// Give accounts ETH for gas
-	vm.deal(alice, 100 ether);
-	vm.deal(bob, 100 ether);
-	vm.deal(admin, 100 ether);
+        // Give accounts ETH for gas
+        vm.deal(alice, 100 ether);
+        vm.deal(bob, 100 ether);
+        vm.deal(admin, 100 ether);
     }
 
     // ---------- helper ---------
 
     // move the block forward with "blocks" amount
     function _roll(uint256 blocks) internal {
-	vm.roll(block.number + blocks);
+        vm.roll(block.number + blocks);
     }
 
     // move the blockchain clock forward with "secs" amount
     function _warp(uint256 secs) internal {
-	vm.warp(block.timestamp + secs);
+        vm.warp(block.timestamp + secs);
     }
-    
 }

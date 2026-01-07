@@ -2,5 +2,22 @@
 src = "src"
 out = "out"
 libs = ["lib"]
+test = "test"
+cache_path = "cache"
+
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 20000
+
+[fuzz]
+runs = 5000
+
+[invariant]
+runs = 256
+depth = 64
+fail_on_revert = true
+
+[rpc_endpoints]
+anvil = "http://127.0.0.1:8545"
 
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
